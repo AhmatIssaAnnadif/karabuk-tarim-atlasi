@@ -1,0 +1,38 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karabük | Tarım atlası</title><style>__CSS__</style></head>
+<body><header><div class="wrap line"><span class="brand">Karabük &nbsp; / &nbsp; Tarım atlası</span><span>COĞRAFİ BİLGİ SİSTEMLERİ</span></div></header>
+<main class="wrap">
+<div class="intro"><h1>Ekilmeyen tarım alanları</h1><p>Karabük’te ortak sınırı olan ilçeler arasında ekilmeyen tarım alanı oranı ne kadar değişiyor?</p></div>
+<section class="stats">
+<div>Toplam tarım alanı<strong id="total"></strong></div><div>Ekilmeyen alan<strong id="unused"></strong></div>
+<div>İl genelindeki pay<strong id="share"></strong></div><div>En büyük komşu farkı<strong id="maximum"></strong></div>
+</section>
+<div class="grid">
+<section class="panel map">
+<div class="line"><h2>İlçe dağılımı</h2><button id="reset">Sıfırla</button></div>
+__MAP__
+<p class="caption"><i></i> Turuncu çizgi, seçilen fark eşiğine ulaşan ortak sınırları gösterir.</p>
+<small>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · Topografya · Temsili ilçe sınırları</small>
+</section>
+<div class="right">
+<section class="panel"><div class="line"><h2>İlçeyi incele</h2><select id="selected" aria-label="Seçili ilçe"></select></div>
+<div class="line mainval"><b id="rate"></b><span id="comp"></span></div><div id="ratio"></div>
+<div id="parts"></div><p class="detail" id="neighbor"></p></section>
+<section class="panel"><h2>Komşu ilçeler arasındaki fark</h2>
+<div class="line filter"><label for="threshold">En az kaç yüzde puan?</label><output for="threshold" id="thresholdText">40</output></div>
+<input type="range" id="threshold" min="0" max="90" step="1" value="40">
+<div class="line"><small>0 puan</small><small>90 puan</small></div>
+<div id="list" aria-live="polite"></div>
+</section>
+</div></div>
+<section class="panel below"><div class="line"><h2>İlçelere göre tarım alanları</h2><button id="download">CSV indir ↓</button></div>
+<div class="scroll"><table><thead><tr><th>İlçe</th><th>Toplam (da)</th><th>Nadas hariç ekim</th><th>Nadas</th><th>Ekilmeyen</th><th>Ekilmeyen payı</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="detail">Birim dekardır. 1 da = 1.000 m². Nadas, raporun ekim toplamına dahildir. Ekilmeyen alan ayrı bir kalemdir. Yüzde, ilçenin toplam tarım alanına göre hesaplanır.</p></section>
+<section class="panel below"><h2>Yöntem ve sınırlar</h2>
+<p>İlçe oranı = 100 × ekilmeyen tarım alanı / toplam tarım alanı. İki ilçe ortak bir sınır parçası paylaşıyorsa komşudur. Fark, iki oranın mutlak farkıdır. Seçilen eşik bir inceleme parametresidir.</p>
+<p>Bir ilçenin rengi, tarım alanlarının ilçe içindeki konumunu göstermez. Oranlardan tek başına arazi terkini, ekim yapılmamasının nedenini veya tarıma uygunluğu belirlemek mümkün değildir.</p>
+<p><a href="https://karabuk.tarimorman.gov.tr/Menu/97/Brifing-Raporu">Karabük İl Tarım ve Orman Müdürlüğü · Brifing Raporu</a> · “İlçelere Göre Ekiliş Alanları” tablosunda yıl ayrıca belirtilmemiştir. Erişim 28.12.2026.</p>
+<p><a href="https://github.com/topografya/veri/blob/v2026.10.0/sinirlar/ilce/78.topo.json">Topografya · Karabük, v2026.10.0</a> · Sınır verisi © OpenStreetMap katkıcıları, ODbL 1.0. Harita çevrimdışı çalışır.</p></section>
+</main>
+<script>const data=__DATA__;
+__JS__</script></body></html>
